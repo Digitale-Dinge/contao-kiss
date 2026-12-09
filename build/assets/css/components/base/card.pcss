@@ -221,6 +221,62 @@
         }
     }
 
+    .card:not(.card-side, .card-side-reverse) > .card-media > .svg-icon {
+        @apply box-content size-7 p-3.5;
+
+        border-radius: var(--radius-box, .5rem);
+        background-color: color-mix(in oklch, currentcolor 8%, transparent);
+    }
+
+    /* Side cards with an icon: the icon sits in a tile next to the headline (and topline), the text runs below both */
+    .card:is(.card-side, .card-side-reverse):has(> .card-media > .svg-icon) {
+        @apply grid content-start items-start;
+
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--card-gap) 1rem;
+        padding: var(--card-pt) var(--card-pr) var(--card-pb) var(--card-pl);
+
+        > .card-media {
+            @apply grid place-items-center size-10 p-0;
+
+            grid-area: 1 / 1;
+            border-radius: var(--radius-box, .5rem);
+            background-color: color-mix(in oklch, currentcolor 8%, transparent);
+
+            > .svg-icon {
+                @apply size-1/2;
+            }
+        }
+
+        &:has(> .card-body > hgroup) > .card-media {
+            @apply size-18;
+        }
+
+        > .card-body {
+            @apply contents;
+
+            > * {
+                grid-column: 1 / -1;
+            }
+
+            > :first-child {
+                grid-area: 1 / 2;
+            }
+        }
+    }
+
+    .card.card-side-reverse:has(> .card-media > .svg-icon) {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        > .card-media {
+            grid-area: 1 / 2;
+        }
+
+        > .card-body > :first-child {
+            grid-area: 1 / 1;
+        }
+    }
+
     .card-media-background,
     .layout-media-background {
         --card-fg: var(--kiss-comp-card-color-on-media, var(--color-white));
