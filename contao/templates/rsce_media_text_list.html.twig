@@ -1,5 +1,6 @@
 {% use '@Contao/component/_headline.html.twig' %}
 {% use '@Contao/kiss_component/media/_media_text.html.twig' %}
+{% use '@Contao/kiss_component/media/_media_icon_aside.html.twig' %}
 {% use '@Contao/kiss_attributes/_card_attributes.html.twig' %}
 {% extends '@Contao/content_element/_base.html.twig' %}
 
@@ -10,6 +11,7 @@
 {% set layout_prefix = show_as_card ? 'card-' : 'layout-' %}
 {% set layout_option = styles.media_layout(data.elementLayout|default)|trim %}
 {% set layout_class = layout_option ? layout_prefix ~ layout_option : '' %}
+{% set media_icon_aside = show_as_card and layout_option in ['side', 'side-reverse'] %}
 
 {% set media_text_item_attributes = attrs(media_text_item_attributes|default).addClass(layout_class) %}
 
@@ -36,7 +38,11 @@
 
 {% block media_text %}
     <div{{ attrs(media_text_item_attributes|default).addClass('media_text') }}>
-        {{ parent() }}
+        {% if media_icon_aside and mediaType|default == 'icon' and item.headline.value|default %}
+            {{ block('media_icon_aside') }}
+        {% else %}
+            {{ parent() }}
+        {% endif %}
     </div>
 {% endblock %}
 

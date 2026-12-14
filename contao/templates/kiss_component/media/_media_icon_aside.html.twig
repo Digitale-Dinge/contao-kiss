@@ -1,0 +1,37 @@
+{#
+  KISS Media Icon Aside Component
+
+  Renders the `media`, `headline` and `text` blocks of the media text component: icon and headline in one row,
+  the text below.
+
+  @param {HtmlAttributes} text_attributes - Attributes on the card body
+  @param {HtmlAttributes} headline_classes - Classes on the headline
+  @param {string} headline_appearance - Headline appearance, default headline_three
+
+  Usage:
+  {% use '@Contao/kiss_component/media/_media_icon_aside.html.twig' %}
+  {{ block('media_icon_aside') }}
+#}
+
+{% use '@Contao/kiss_component/media/_media_text.html.twig' %}
+
+{% block media_icon_aside %}
+    {% set item = item|default(_context) %}
+    {% set media_type = 'icon' %}
+
+    <div{{ attrs()
+        .addClass(['card-body', 'responsive-body-sm', 'text'])
+        .mergeWith(text_attributes|default)
+    }}>
+        <div class="card-heading">
+            {{ block('media') }}
+            {% with {
+                headline_classes: attrs(headline_classes|default).addClass('card-title'),
+                headline_appearance: headline_appearance|default('headline_three'),
+            } %}
+                {{ block('headline') }}
+            {% endwith %}
+        </div>
+        {{ block('text') }}
+    </div>
+{% endblock %}

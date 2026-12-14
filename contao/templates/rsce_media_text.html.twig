@@ -1,10 +1,12 @@
 {% extends '@Contao/content_element/_base.html.twig' %}
 {% use '@Contao/kiss_component/media/_media_text.html.twig' %}
+{% use '@Contao/kiss_component/media/_media_icon_aside.html.twig' %}
 {% use '@Contao/kiss_attributes/_card_attributes.html.twig' %}
 
 {% set type = 'media_text' %}
 
 {% set show_as_card = data.showAsCard|default %}
+{% set media_icon_aside = show_as_card and styles.media_layout(data.elementLayout|default)|trim in ['side', 'side-reverse'] %}
 
 {% if not show_as_card %}
     {% set data = data|merge({backgroundColor: null}) %}
@@ -23,6 +25,10 @@
 
 {%- block inner %}
     {% block content %}
-        {{ block('media_text') }}
+        {% if media_icon_aside and mediaType|default == 'icon' and headline.text %}
+            {{ block('media_icon_aside') }}
+        {% else %}
+            {{ block('media_text') }}
+        {% endif %}
     {% endblock %}
 {% endblock -%}
