@@ -221,6 +221,37 @@
         }
     }
 
+    .card > .media-icon {
+        @apply grid size-14 place-items-center p-0;
+
+        margin: var(--card-pt) var(--card-pr) var(--card-pb) var(--card-pl);
+        border-radius: var(--radius-box, .5rem);
+        background-color: color-mix(in oklch, currentcolor 8%, transparent);
+    }
+
+    .card-media > .svg-icon {
+        @apply size-7;
+    }
+
+    .card-heading {
+        @apply flex items-center gap-4;
+
+        > .media-icon {
+            @apply grid size-14 shrink-0 place-items-center p-0;
+
+            border-radius: var(--radius-box, .5rem);
+            background-color: color-mix(in oklch, currentcolor 8%, transparent);
+        }
+
+        > :is(h1, h2, h3, h4, h5, h6, hgroup) {
+            @apply m-0;
+        }
+    }
+
+    .card-side-reverse .card-heading {
+        @apply flex-row-reverse;
+    }
+
     .card-media-background,
     .layout-media-background {
         --card-fg: var(--kiss-comp-card-color-on-media, var(--color-white));
